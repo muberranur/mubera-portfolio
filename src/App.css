@@ -1,0 +1,725 @@
+/* ================================= */
+/*             GLOBAL                */
+/* ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #090d1a;
+  --bg-card: #11172b;
+  --bg-card-hover: #161f38;
+  --bg-subcard: #0b1020;
+  --bg-footer: #060913;
+
+  --accent-primary: #8b7cff;
+  --accent-secondary: #38bdf8;
+  --accent-soft: rgba(139, 124, 255, 0.12);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(139, 124, 255, 0.45);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+}
+
+body {
+  padding-top: 72px !important;
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+#root,
+.portfolio,
+main {
+  width: 100%;
+  background-color: var(--bg-main) !important;
+  overflow-x: hidden;
+}
+
+main > section {
+  width: 100%;
+  min-height: auto !important;
+  background-color: var(--bg-main) !important;
+}
+
+section,
+[id] {
+  scroll-margin-top: 76px;
+}
+
+/* ================================= */
+/*              NAVBAR               */
+/* ================================= */
+
+.navbar.MuiAppBar-root {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1200 !important;
+  width: 100% !important;
+  background: rgba(9, 13, 26, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.navbar .toolbar.MuiToolbar-root {
+  min-height: 72px !important;
+  max-width: 1150px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px;
+}
+
+.navbar .nav-links.MuiStack-root {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  width: auto !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+
+.navbar .nav-links.MuiStack-root::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar .nav-button.MuiButton-root {
+  color: var(--text-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  min-width: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.navbar .nav-button.MuiButton-root:hover {
+  color: var(--text-primary) !important;
+  background: var(--accent-soft) !important;
+}
+
+.navbar .nav-button.MuiButton-root.active {
+  color: var(--accent-primary) !important;
+  background: var(--accent-soft) !important;
+  font-weight: 600 !important;
+}
+
+/* ================================= */
+/*        COMMON SECTION STYLES       */
+/* ================================= */
+
+.page-section,
+.about-section,
+.experience-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.about-section {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-subtitle {
+  color: var(--accent-primary) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3.5px !important;
+  text-transform: uppercase;
+  margin-bottom: 10px !important;
+}
+
+.section-title,
+.about-heading {
+  color: var(--text-primary) !important;
+  font-size: clamp(2rem, 4vw, 2.6rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 24px !important;
+}
+
+/* ================================= */
+/*            HERO SECTION            */
+/* ================================= */
+
+.hero-section {
+  min-height: calc(100vh - 72px);
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+  z-index: 2;
+}
+
+.hero-eyebrow-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(139, 124, 255, 0.25);
+  margin-bottom: 20px;
+}
+
+.hero-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+  box-shadow: 0 0 10px var(--accent-secondary);
+}
+
+.hero-eyebrow {
+  color: #c4b5fd !important;
+  letter-spacing: 2.5px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5.5vw, 4.6rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -2px !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 16px !important;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 20px !important;
+}
+
+.hero-description {
+  max-width: 530px;
+  color: var(--text-secondary) !important;
+  line-height: 1.8 !important;
+  font-size: 1.03rem !important;
+  margin-bottom: 30px !important;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px !important;
+}
+
+.hero-buttons .MuiButton-contained {
+  background: linear-gradient(135deg, var(--accent-primary), #6c63ff) !important;
+  color: #ffffff !important;
+  padding: 12px 26px !important;
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 24px rgba(139, 124, 255, 0.25) !important;
+  transition: all 0.25s ease !important;
+}
+
+.hero-buttons .MuiButton-contained:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(139, 124, 255, 0.4) !important;
+}
+
+.hero-buttons .MuiButton-outlined {
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  padding: 12px 26px !important;
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  transition: all 0.25s ease !important;
+}
+
+.hero-buttons .MuiButton-outlined:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-3px);
+}
+
+/* SOCIAL ICONS */
+
+.hero-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-socials .social-button,
+.social-button.MuiIconButton-root {
+  width: 44px;
+  height: 44px;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-card) !important;
+  border-radius: 12px !important;
+  transition: all 0.25s ease !important;
+}
+
+.hero-socials .social-button:hover,
+.social-button.MuiIconButton-root:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  transform: translateY(-3px);
+}
+
+/* PROFILE IMAGE */
+
+.hero-image-container {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 124, 255, 0.24) 0%,
+    rgba(56, 189, 248, 0.1) 50%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  z-index: 1;
+}
+
+.hero-image-container .profile-image-container,
+.profile-image-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.hero-image-container .profile-image,
+.profile-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 4px solid var(--bg-main);
+}
+
+/* ================================= */
+/*           ABOUT SECTION            */
+/* ================================= */
+
+.about-description {
+  color: var(--text-secondary);
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+  margin-bottom: 18px !important;
+}
+
+.about-highlights {
+  margin-top: 28px;
+}
+
+.about-card {
+  height: 100%;
+  padding: 24px;
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease !important;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent) !important;
+  background-color: var(--bg-card-hover) !important;
+}
+
+.about-card-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  margin-bottom: 16px;
+}
+
+.about-card h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.about-card-description {
+  color: var(--text-muted) !important;
+  line-height: 1.75 !important;
+}
+
+/* ================================= */
+/*         EXPERIENCE SECTION         */
+/* ================================= */
+
+.experience-header {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.experience-card.MuiPaper-root {
+  background-color: var(--bg-card) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  padding: 28px !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22) !important;
+  transition: border-color 0.25s ease !important;
+}
+
+.experience-card.MuiPaper-root:hover {
+  border-color: var(--border-accent) !important;
+}
+
+.experience-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.experience-role {
+  color: var(--text-primary) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.experience-company {
+  color: var(--accent-secondary) !important;
+  font-weight: 600 !important;
+  margin-top: 4px !important;
+}
+
+.experience-description {
+  color: var(--text-secondary) !important;
+  line-height: 1.8 !important;
+  margin-bottom: 22px !important;
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ================================= */
+/*       SKILLS & PROJECTS GRID       */
+/* ================================= */
+
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.skill-card,
+.project-card {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease !important;
+}
+
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent) !important;
+  background-color: var(--bg-card-hover) !important;
+}
+
+.skill-card .MuiCardContent-root,
+.project-card .MuiCardContent-root {
+  padding: 24px !important;
+}
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.skill-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.skill-card-header h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.project-icon {
+  color: var(--accent-secondary);
+  margin-bottom: 14px;
+}
+
+.project-title {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+}
+
+.project-description {
+  color: var(--text-secondary) !important;
+  line-height: 1.75 !important;
+  margin-bottom: 18px !important;
+}
+
+/* ================================= */
+/*               CHIPS                */
+/* ================================= */
+
+.skill-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip,
+.project-chip,
+.experience-technologies .MuiChip-root {
+  background-color: rgba(139, 124, 255, 0.1) !important;
+  color: #c4b5fd !important;
+  border: 1px solid rgba(139, 124, 255, 0.22) !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.skill-chip:hover,
+.project-chip:hover {
+  background-color: rgba(139, 124, 255, 0.2) !important;
+  border-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ================================= */
+/*               FOOTER               */
+/* ================================= */
+
+.site-footer {
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+  background-color: var(--bg-footer) !important;
+  border-top: 1px solid rgba(139, 124, 255, 0.16);
+  padding: 22px 24px !important;
+  margin-top: 24px !important;
+}
+
+.footer-inner {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.footer-brand.MuiTypography-root {
+  color: var(--text-primary) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+}
+
+.footer-brand span {
+  color: var(--accent-primary);
+}
+
+.footer-copy.MuiTypography-root {
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  text-align: left;
+}
+
+/* ================================= */
+/*            RESPONSIVE              */
+/* ================================= */
+
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 36px;
+    padding: 40px 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-eyebrow-wrapper,
+  .hero-buttons,
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .hero-description {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .hero-image-container {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-image-container .profile-image-container,
+  .profile-image-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 64px !important;
+  }
+
+  .navbar .toolbar.MuiToolbar-root {
+    min-height: 64px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+
+  .navbar .nav-button.MuiButton-root {
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
+  }
+
+  .hero-title {
+    font-size: 2.6rem !important;
+    letter-spacing: -1px !important;
+  }
+
+  .hero-role {
+    font-size: 1.2rem !important;
+  }
+
+  .hero-image-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero-image-container .profile-image-container,
+  .profile-image-container {
+    width: 205px;
+    height: 205px;
+  }
+
+  .page-section,
+  .about-section,
+  .experience-container {
+    padding: 44px 18px;
+  }
+
+  .experience-card.MuiPaper-root {
+    padding: 22px !important;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center !important;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .footer-copy.MuiTypography-root {
+    text-align: center !important;
+    font-size: 12px !important;
+  }
+
+  .site-footer {
+    padding: 20px 12px !important;
+  }
+}
